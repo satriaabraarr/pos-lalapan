@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import StatCard from "@/components/StatCard";
-import BarChart from "@/components/BarChart";
 import EmptyState from "@/components/EmptyState";
 import LaporanCetak from "@/components/Report";
-import { rupiah, rupiahSingkat, jam } from "@/lib/format";
+import { rupiah, jam } from "@/lib/format";
 
 function bulanIni() {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Jakarta" }).slice(0, 7);
@@ -36,13 +35,7 @@ export default function LaporanBulananPage() {
       .finally(() => setLoading(false));
   }, [bulan]);
 
-  const chartData = useMemo(
-    () => (data?.harian || []).map((h) => ({ label: String(h.tanggal), value: h.total })),
-    [data]
-  );
-
   const rataRataHarian = data?.daysInMonth ? Math.round(data.totalPemasukan / data.daysInMonth) : 0;
-  const belumAdaTransaksi = !loading && data?.jumlahTransaksi === 0;
   const transaksiBulanIni = data?.transaksi || [];
 
   // Export PDF = cetak khusus bagian laporan (#area-laporan) lewat "Save as PDF"
@@ -98,26 +91,10 @@ export default function LaporanBulananPage() {
       <div id="area-laporan" className="flex flex-col gap-space-lg">
         {/* ===== Tampilan layar (dashboard) — disembunyikan saat export PDF ===== */}
         <div className="print:hidden flex flex-col gap-space-lg">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-md items-stretch">
-            <div className="flex flex-col gap-space-md">
-              <StatCard label="Total Pemasukan" value={loading ? "…" : rupiah(data?.totalPemasukan)} icon="payments" />
-              <StatCard label="Jumlah Transaksi" value={loading ? "…" : data?.jumlahTransaksi ?? 0} icon="receipt_long" />
-              <StatCard label="Rata-rata per Hari" value={loading ? "…" : rupiah(rataRataHarian)} icon="trending_up" />
-            </div>
-
-            <div className="lg:col-span-2 card p-space-md sm:p-space-lg flex flex-col">
-              <h2 className="text-headline-md mb-space-md">Pemasukan Harian</h2>
-
-              {loading ? (
-                <p className="text-body-sm text-tertiary py-space-xl text-center">Memuat grafik…</p>
-              ) : belumAdaTransaksi ? (
-                <EmptyState icon="show_chart" title="Belum ada transaksi" description={`Belum ada transaksi tercatat pada ${namaBulan(bulan)}.`} />
-              ) : (
-                <div className="flex-1 flex items-center">
-                  <BarChart data={chartData} formatValue={rupiahSingkat} />
-                </div>
-              )}
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+            <StatCard label="Total Pemasukan" value={loading ? "…" : rupiah(data?.totalPemasukan)} icon="payments" />
+            <StatCard label="Jumlah Transaksi" value={loading ? "…" : data?.jumlahTransaksi ?? 0} icon="receipt_long" />
+            <StatCard label="Rata-rata per Hari" value={loading ? "…" : rupiah(rataRataHarian)} icon="trending_up" />
           </div>
 
           <div className="card overflow-hidden">
