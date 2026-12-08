@@ -63,17 +63,6 @@ export default function Sidebar({ open, onClose }) {
             ))}
           </nav>
         </div>
-
-        <div className="p-space-sm border-t border-border-subtle">
-          <button
-            onClick={logout}
-            className="w-full flex items-center gap-space-sm px-space-md py-space-sm rounded-lg
-                       text-status-danger hover:bg-error-container transition-colors"
-          >
-            <Icon name="logout" />
-            <span className="text-label-md font-medium">Keluar</span>
-          </button>
-        </div>
       </aside>
     </>
   );
