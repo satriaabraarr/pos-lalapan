@@ -39,14 +39,14 @@ export default function LaporanCetak({ bulan, data }) {
         <div className="flex items-center gap-2 shrink-0">
           <div
             className="w-8 h-8 rounded flex items-center justify-center shrink-0"
-            style={{ backgroundColor: "#F97316" }}
+            style={{ background: "linear-gradient(135deg, #EE5A12, #C2410C)" }}
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="#FFFFFF">
               <path d={PATH_IKON_RESTORAN} />
             </svg>
           </div>
           <p className="text-sm font-bold leading-none">
-            <span style={{ color: "#F97316" }}>POS</span> <span className="text-black">Lalapan</span>
+            <span style={{ color: "#D9480F" }}>POS</span> <span className="text-black">Lalapan</span>
           </p>
         </div>
       </div>
@@ -58,15 +58,15 @@ export default function LaporanCetak({ bulan, data }) {
       <div className="grid grid-cols-3 gap-space-sm mb-space-lg">
         <div className="rounded px-space-sm py-space-sm text-center" style={{ backgroundColor: "#FFF1E6" }}>
           <p className="text-xs text-gray-700">Total Pemasukan</p>
-          <p className="text-sm font-bold mt-0.5" style={{ color: "#F97316" }}>{rupiah(data.totalPemasukan)}</p>
+          <p className="text-sm font-bold mt-0.5" style={{ color: "#D9480F" }}>{rupiah(data.totalPemasukan)}</p>
         </div>
         <div className="rounded px-space-sm py-space-sm text-center" style={{ backgroundColor: "#FFF1E6" }}>
           <p className="text-xs text-gray-700">Jumlah Transaksi</p>
-          <p className="text-sm font-bold mt-0.5" style={{ color: "#F97316" }}>{data.jumlahTransaksi} transaksi</p>
+          <p className="text-sm font-bold mt-0.5" style={{ color: "#D9480F" }}>{data.jumlahTransaksi} transaksi</p>
         </div>
         <div className="rounded px-space-sm py-space-sm text-center" style={{ backgroundColor: "#FFF1E6" }}>
           <p className="text-xs text-gray-700">Rata-rata per Hari</p>
-          <p className="text-sm font-bold mt-0.5" style={{ color: "#F97316" }}>{rupiah(rataRataHarian)}</p>
+          <p className="text-sm font-bold mt-0.5" style={{ color: "#D9480F" }}>{rupiah(rataRataHarian)}</p>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default function LaporanCetak({ bulan, data }) {
       ) : (
         <table className="w-full text-xs mb-space-lg" style={{ borderCollapse: "collapse" }}>
           <thead>
-            <tr style={{ backgroundColor: "#F97316" }} className="text-white">
+            <tr style={{ backgroundColor: "#D9480F" }} className="text-white">
               <th className="px-space-sm py-1.5 text-center w-8">No</th>
               <th className="px-space-sm py-1.5 text-left">No. Transaksi</th>
               <th className="px-space-sm py-1.5 text-left">Tanggal</th>
@@ -101,7 +101,7 @@ export default function LaporanCetak({ bulan, data }) {
             ))}
           </tbody>
           <tfoot>
-            <tr style={{ backgroundColor: "#F97316" }} className="text-white">
+            <tr style={{ backgroundColor: "#D9480F" }} className="text-white">
               <td colSpan={5} className="px-space-sm py-1.5 text-right font-bold">
                 Total Pemasukan
               </td>

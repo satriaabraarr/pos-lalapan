@@ -219,7 +219,7 @@ export default function TransaksiPage() {
               onClick={() => setKategori(k)}
               className={`px-space-md py-2 rounded-full text-label-md whitespace-nowrap border transition-colors ${
                 kategori === k
-                  ? "bg-primary-container text-white border-primary-container font-semibold"
+                  ? "bg-brand-gradient text-white border-transparent font-semibold"
                   : "bg-surface-card text-tertiary border-border-subtle hover:bg-surface-canvas"
               }`}
             >
@@ -256,7 +256,7 @@ export default function TransaksiPage() {
            style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
         <button
           onClick={() => setCartOpen(true)}
-          className="w-full bg-primary-container text-white flex items-center justify-between px-space-lg py-4 shadow-lg"
+          className="w-full bg-brand-gradient text-white flex items-center justify-between px-space-lg py-4 shadow-lg"
         >
           <span className="flex items-center gap-space-sm">
             <Icon name="shopping_cart" />

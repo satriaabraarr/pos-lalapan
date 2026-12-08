@@ -15,7 +15,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-space-xs bg-primary-container hover:bg-secondary
+    @apply inline-flex items-center justify-center gap-space-xs bg-brand-gradient hover:brightness-90
            text-on-primary text-title-sm px-space-md py-2.5 rounded-lg shadow-sm
            transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }

@@ -54,11 +54,11 @@ export default function LineChart({ data, formatValue = (v) => v, height = 220 }
         </g>
       ))}
 
-      <path d={areaPath} fill="#F97316" fillOpacity="0.12" stroke="none" />
-      <path d={linePath} fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={areaPath} fill="#D9480F" fillOpacity="0.12" stroke="none" />
+      <path d={linePath} fill="none" stroke="#D9480F" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
 
       {points.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r="2.5" fill="#F97316">
+        <circle key={i} cx={p.x} cy={p.y} r="2.5" fill="#D9480F">
           <title>{`${p.label}: ${formatValue(p.value)}`}</title>
         </circle>
       ))}

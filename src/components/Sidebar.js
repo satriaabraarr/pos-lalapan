@@ -34,7 +34,7 @@ export default function Sidebar({ open, onClose }) {
       >
         <div className="flex flex-col">
           <div className="h-16 px-space-md flex items-center gap-space-sm border-b border-border-subtle">
-            <div className="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-white shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-brand-gradient flex items-center justify-center text-white shrink-0">
               <Icon name="restaurant" size={22} />
             </div>
             <div className="flex flex-col min-w-0">

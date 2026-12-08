@@ -30,7 +30,7 @@ export default function MenuCard({ menu, onAdd, qty = 0 }) {
           <span className="absolute top-2 left-2 badge-muted bg-white/90">Habis</span>
         )}
         {qty > 0 && (
-          <span className="absolute top-2 right-2 min-w-6 h-6 px-1.5 rounded-full bg-primary-container text-white text-label-sm font-bold flex items-center justify-center">
+          <span className="absolute top-2 right-2 min-w-6 h-6 px-1.5 rounded-full bg-brand-gradient text-white text-label-sm font-bold flex items-center justify-center">
             {qty}
           </span>
         )}

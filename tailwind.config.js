@@ -3,9 +3,12 @@ module.exports = {
   content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      backgroundImage: {
+        "brand-gradient": "linear-gradient(135deg, #EE5A12 0%, #C2410C 100%)",
+      },
       colors: {
         primary: "#9d4300",
-        "primary-container": "#f97316",
+        "primary-container": "#D9480F",
         "primary-fixed": "#ffdbca",
         "on-primary": "#ffffff",
         "on-primary-container": "#582200",

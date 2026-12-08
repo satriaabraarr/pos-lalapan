@@ -40,7 +40,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Panel kiri (branding) */}
-      <div className="hidden lg:flex flex-col justify-between bg-primary-container p-space-xl text-white">
+      <div className="hidden lg:flex flex-col justify-between bg-brand-gradient p-space-xl text-white">
         <div className="flex items-center gap-space-sm">
           <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
             <Icon name="restaurant" size={24} />
@@ -60,7 +60,7 @@ export default function LoginPage() {
       <div className="flex items-center justify-center p-space-lg bg-surface-canvas">
         <div className="w-full max-w-sm">
           <div className="lg:hidden flex items-center gap-space-sm mb-space-lg">
-            <div className="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-white">
+            <div className="w-10 h-10 rounded-lg bg-brand-gradient flex items-center justify-center text-white">
               <Icon name="restaurant" size={24} />
             </div>
             <span className="text-headline-md font-bold">POS Lalapan</span>
