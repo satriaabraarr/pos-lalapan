@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import StatCard from "@/components/StatCard";
-import LineChart from "@/components/LineChart";
+import BarChart from "@/components/BarChart";
 import EmptyState from "@/components/EmptyState";
 import LaporanCetak from "@/components/Report";
 import { rupiah, rupiahSingkat, jam } from "@/lib/format";
@@ -106,7 +106,7 @@ export default function LaporanBulananPage() {
             </div>
 
             <div className="lg:col-span-2 card p-space-md sm:p-space-lg flex flex-col">
-              <h2 className="text-headline-md mb-space-md">Tren Pemasukan Harian</h2>
+              <h2 className="text-headline-md mb-space-md">Pemasukan Harian</h2>
 
               {loading ? (
                 <p className="text-body-sm text-tertiary py-space-xl text-center">Memuat grafik…</p>
@@ -114,7 +114,7 @@ export default function LaporanBulananPage() {
                 <EmptyState icon="show_chart" title="Belum ada transaksi" description={`Belum ada transaksi tercatat pada ${namaBulan(bulan)}.`} />
               ) : (
                 <div className="flex-1 flex items-center">
-                  <LineChart data={chartData} formatValue={rupiahSingkat} />
+                  <BarChart data={chartData} formatValue={rupiahSingkat} />
                 </div>
               )}
             </div>

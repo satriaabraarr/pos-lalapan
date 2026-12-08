@@ -4,7 +4,7 @@ import Link from "next/link";
 import StatCard from "@/components/StatCard";
 import EmptyState from "@/components/EmptyState";
 import Icon from "@/components/Icon";
-import LineChart from "@/components/LineChart";
+import BarChart from "@/components/BarChart";
 import { rupiah, rupiahSingkat, jam, hariIni } from "@/lib/format";
 
 function tahunIni() {
@@ -34,7 +34,7 @@ export default function DashboardPage() {
       .finally(() => setLoadingTahunan(false));
   }, [tahun]);
 
-  const chartDataTahunan = (dataTahunan?.bulanan || []).map((b) => ({ label: b.label, value: b.total }));
+  const chartDataTahunan = (dataTahunan?.bulanan || []).map((b, i) => ({ label: String(i + 1), tooltip: b.label, value: b.total }));
   const belumAdaDataTahunan = !loadingTahunan && dataTahunan?.jumlahTransaksi === 0;
 
   return (
@@ -59,7 +59,7 @@ export default function DashboardPage() {
         {/* Tren pemasukan bulan-ke-bulan */}
         <div className="lg:col-span-2 card p-space-md sm:p-space-lg flex flex-col">
           <div className="flex items-center justify-between mb-space-md">
-            <h2 className="text-headline-md">Grafik Pemasukan Bulanan</h2>
+            <h2 className="text-headline-md">Pemasukan Bulanan</h2>
             <div className="flex items-center gap-space-xs">
               <button
                 onClick={() => setTahun((t) => t - 1)}
@@ -87,7 +87,7 @@ export default function DashboardPage() {
             <EmptyState icon="show_chart" title="Belum ada transaksi" description={`Belum ada transaksi tercatat sepanjang tahun ${tahun}.`} />
           ) : (
             <div className="flex-1 flex items-center">
-              <LineChart data={chartDataTahunan} formatValue={rupiahSingkat} />
+              <BarChart data={chartDataTahunan} formatValue={rupiahSingkat} />
             </div>
           )}
         </div>
