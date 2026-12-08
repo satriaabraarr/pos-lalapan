@@ -16,11 +16,10 @@ function namaBulan(bulanStr) {
   return new Date(y, m - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
 }
 
-function geserBulan(bulanStr, delta) {
-  const [y, m] = bulanStr.split("-").map(Number);
-  const d = new Date(y, m - 1 + delta, 1);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-}
+const NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+const selectClass =
+  "h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-title-sm cursor-pointer hover:bg-surface-canvas focus:outline-none";
 
 export default function LaporanBulananPage() {
   const [bulan, setBulan] = useState(bulanIni());
@@ -34,6 +33,16 @@ export default function LaporanBulananPage() {
       .then((d) => setData(d.data))
       .finally(() => setLoading(false));
   }, [bulan]);
+
+  const [tahunDipilih, bulanDipilih] = bulan.split("-").map(Number);
+  const [tahunSekarang, bulanSekarang] = bulanIni().split("-").map(Number);
+  const daftarTahun = Array.from({ length: 5 }, (_, i) => tahunSekarang - i);
+
+  const pilihBulan = (m) => setBulan(`${tahunDipilih}-${String(m).padStart(2, "0")}`);
+  const pilihTahun = (y) => {
+    const m = y === tahunSekarang ? Math.min(bulanDipilih, bulanSekarang) : bulanDipilih; // jangan sampai bulan di masa depan
+    setBulan(`${y}-${String(m).padStart(2, "0")}`);
+  };
 
   const rataRataHarian = data?.daysInMonth ? Math.round(data.totalPemasukan / data.daysInMonth) : 0;
   const transaksiBulanIni = data?.transaksi || [];
@@ -65,24 +74,19 @@ export default function LaporanBulananPage() {
         </div>
 
         <div className="flex items-center gap-space-sm no-print">
-          <button
-            onClick={() => setBulan((b) => geserBulan(b, -1))}
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-canvas"
-            aria-label="Bulan sebelumnya"
-          >
-            <Icon name="chevron_left" />
-          </button>
-          <span className="text-title-sm min-w-[168px] text-center capitalize">{namaBulan(bulan)}</span>
-          <button
-            onClick={() => setBulan((b) => geserBulan(b, 1))}
-            disabled={bulan === bulanIni()}
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-border-subtle bg-surface-card
-                       hover:bg-surface-canvas disabled:opacity-40 disabled:pointer-events-none"
-            aria-label="Bulan berikutnya"
-          >
-            <Icon name="chevron_right" />
-          </button>
-          <button onClick={exportPdf} disabled={loading} className="btn-outline ml-space-xs">
+          <select value={bulanDipilih} onChange={(e) => pilihBulan(Number(e.target.value))} className={selectClass} aria-label="Pilih bulan">
+            {NAMA_BULAN.map((nama, i) => (
+              <option key={i} value={i + 1} disabled={tahunDipilih === tahunSekarang && i + 1 > bulanSekarang}>
+                {nama}
+              </option>
+            ))}
+          </select>
+          <select value={tahunDipilih} onChange={(e) => pilihTahun(Number(e.target.value))} className={selectClass} aria-label="Pilih tahun">
+            {daftarTahun.map((y) => (
+              <option key={y} value={y}>{y}</option>
+            ))}
+          </select>
+          <button onClick={exportPdf} disabled={loading} className="btn-outline">
             <Icon name="picture_as_pdf" /> Export PDF
           </button>
         </div>

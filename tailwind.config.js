@@ -40,7 +40,7 @@ module.exports = {
         "label-md": ["13px", { lineHeight: "18px", fontWeight: "500" }],
         "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
         "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }],
-        "title-sm": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+        "title-sm": ["15px", { lineHeight: "22px", fontWeight: "600" }],
         "price-lg": ["18px", { lineHeight: "24px", fontWeight: "700" }],
         "headline-md": ["20px", { lineHeight: "26px", fontWeight: "600" }],
         "headline-lg": ["26px", { lineHeight: "32px", fontWeight: "700" }],
