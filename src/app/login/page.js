@@ -40,20 +40,26 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Panel kiri (branding) */}
-      <div className="hidden lg:flex flex-col justify-between bg-brand-gradient p-space-xl text-white">
-        <div className="flex items-center gap-space-sm">
+      <div
+        className="hidden lg:flex relative flex-col justify-between p-space-xl text-white bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/login-bg.jpg')" }}
+      >
+        {/* Overlay gradasi orange semi-transparan */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#EE5A12]/60 to-[#C2410C]/80" />
+
+        <div className="relative flex items-center gap-space-sm">
           <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
             <Icon name="restaurant" size={24} />
           </div>
           <span className="text-headline-md font-bold">POS Lalapan</span>
         </div>
-        <div className="max-w-md">
+        <div className="relative max-w-md">
           <h1 className="text-[34px] leading-[42px] font-bold">Kasir warung jadi rapi, cepat, dan tercatat.</h1>
           <p className="mt-space-md text-white/90 text-body-md">
             Catat transaksi, cetak struk, pantau pemasukan harian, dan kelola menu dari satu aplikasi.
           </p>
         </div>
-        <p className="text-label-sm text-white/70">© {new Date().getFullYear()} POS Lalapan</p>
+        <p className="relative text-label-sm text-white/70">© {new Date().getFullYear()} POS Lalapan</p>
       </div>
 
       {/* Form */}
