@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import StatCard from "@/components/StatCard";
@@ -19,7 +19,7 @@ function namaBulan(bulanStr) {
 const NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
 const selectClass =
-  "h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-title-sm cursor-pointer hover:bg-surface-canvas focus:outline-none";
+  "h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-label-md font-semibold cursor-pointer hover:bg-surface-canvas focus:outline-none";
 
 export default function LaporanBulananPage() {
   const [bulan, setBulan] = useState(bulanIni());
@@ -46,6 +46,21 @@ export default function LaporanBulananPage() {
 
   const rataRataHarian = data?.daysInMonth ? Math.round(data.totalPemasukan / data.daysInMonth) : 0;
   const transaksiBulanIni = data?.transaksi || [];
+
+  // Menu terlaris bulan ini: dijumlahkan per nama menu dari semua item transaksi
+  const menuTerlaris = useMemo(() => {
+    const peta = new Map();
+    for (const t of transaksiBulanIni) {
+      for (const it of t.items || []) {
+        const nama = it.menuName || it.menu?.name || "Menu";
+        const cur = peta.get(nama) || { nama, qty: 0, total: 0 };
+        cur.qty += it.quantity;
+        cur.total += it.subtotal ?? it.price * it.quantity;
+        peta.set(nama, cur);
+      }
+    }
+    return [...peta.values()].sort((a, b) => b.qty - a.qty).slice(0, 5);
+  }, [transaksiBulanIni]);
 
   // Export PDF = cetak khusus bagian laporan (#area-laporan) lewat "Save as PDF"
   // bawaan browser. @page 80mm (dipakai untuk struk) dioverride sementara jadi
@@ -99,6 +114,33 @@ export default function LaporanBulananPage() {
             <StatCard label="Total Pemasukan" value={loading ? "…" : rupiah(data?.totalPemasukan)} icon="payments" />
             <StatCard label="Jumlah Transaksi" value={loading ? "…" : data?.jumlahTransaksi ?? 0} icon="receipt_long" />
             <StatCard label="Rata-rata per Hari" value={loading ? "…" : rupiah(rataRataHarian)} icon="trending_up" />
+          </div>
+
+          <div className="card p-space-md sm:p-space-lg">
+            <h2 className="text-headline-md">Menu Terlaris</h2>
+            <p className="text-label-sm text-tertiary capitalize mb-space-md">{namaBulan(bulan)}</p>
+
+            {loading ? (
+              <p className="text-body-sm text-tertiary">Memuat data…</p>
+            ) : menuTerlaris.length === 0 ? (
+              <p className="text-body-sm text-tertiary">Belum ada penjualan pada bulan ini.</p>
+            ) : (
+              <ol className="flex flex-col gap-space-md">
+                {menuTerlaris.map((m, i) => (
+                  <li key={m.nama} className="flex items-center gap-space-md">
+                    <span className="w-7 h-7 shrink-0 flex items-center justify-center rounded-lg bg-brand-gradient text-on-primary text-label-md font-semibold">
+                      {i + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-baseline justify-between gap-space-sm">
+                        <span className="text-title-sm truncate">{m.nama}</span>
+                        <span className="text-body-sm text-tertiary shrink-0">{m.qty} porsi</span>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
 
           <div className="card overflow-hidden">
