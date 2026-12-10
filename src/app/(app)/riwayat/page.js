@@ -1,13 +1,46 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import EmptyState from "@/components/EmptyState";
 import { rupiah, jam, hariIni } from "@/lib/format";
 
 export default function RiwayatPage() {
-  const [tanggal, setTanggal] = useState(hariIni());
-  const [keyword, setKeyword] = useState("");
+  return (
+    <Suspense fallback={null}>
+      <Riwayat />
+    </Suspense>
+  );
+}
+
+function Riwayat() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Filter disimpan di URL supaya tetap ada saat kembali dari halaman detail
+  // tanpa parameter = hari ini, ?tanggal=semua = semua, ?tanggal=2026-09-10 = tanggal tertentu
+  const tanggalParam = searchParams.get("tanggal");
+  const tanggal = tanggalParam === null ? hariIni() : tanggalParam === "semua" ? "" : tanggalParam;
+  const [keyword, setKeyword] = useState(searchParams.get("q") || "");
+
+  const ubahUrl = (tgl, q) => {
+    const p = new URLSearchParams();
+    if (tgl === "") p.set("tanggal", "semua");
+    else if (tgl !== hariIni()) p.set("tanggal", tgl);
+    if (q) p.set("q", q);
+    const qs = p.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+  const setTanggal = (tgl) => ubahUrl(tgl, keyword.trim());
+
+  // kata kunci pencarian ikut disimpan di URL (ditunda 400ms agar tidak tiap ketikan)
+  useEffect(() => {
+    const t = setTimeout(() => ubahUrl(tanggal, keyword.trim()), 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keyword]);
   const [data, setData] = useState({ data: [], summary: { totalPemasukan: 0, jumlahTransaksi: 0 } });
   const [loading, setLoading] = useState(true);
 
@@ -54,7 +87,7 @@ export default function RiwayatPage() {
 
         <div className="flex gap-space-sm">
           <button className="btn-outline h-11" onClick={() => setTanggal(hariIni())}>Hari Ini</button>
-          <button className="btn-outline h-11" onClick={() => { setTanggal(""); setKeyword(""); }}>Semua</button>
+          <button className="btn-outline h-11" onClick={() => { setKeyword(""); ubahUrl("", ""); }}>Semua</button>
         </div>
       </div>
 

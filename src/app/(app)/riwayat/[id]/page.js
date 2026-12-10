@@ -1,13 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import Receipt from "@/components/Receipt";
 import { rupiah, tanggalLengkap } from "@/lib/format";
+import { useParams, useRouter } from "next/navigation";
 
 export default function DetailTransaksiPage() {
   const { id } = useParams();
+  const router = useRouter();
+  const kembali = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/riwayat"); // cadangan kalau halaman dibuka langsung lewat link
+  };
   const [trx, setTrx] = useState(null);
   const [error, setError] = useState("");
 
@@ -27,9 +32,9 @@ export default function DetailTransaksiPage() {
   return (
     <div className="p-space-md sm:p-space-lg max-w-5xl mx-auto w-full flex flex-col gap-space-lg">
       <div className="flex items-center gap-space-sm no-print">
-        <Link href="/riwayat" className="p-2 rounded-lg hover:bg-surface-card text-tertiary" aria-label="Kembali">
+        <button onClick={kembali} className="p-2 rounded-lg hover:bg-surface-card text-tertiary" aria-label="Kembali">
           <Icon name="arrow_back" />
-        </Link>
+        </button>
         <div>
           <h1 className="text-headline-lg tracking-tight">Detail Transaksi</h1>
           <p className="text-body-sm text-tertiary">{trx.transactionNumber}</p>

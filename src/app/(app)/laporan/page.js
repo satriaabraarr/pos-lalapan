@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import StatCard from "@/components/StatCard";
 import EmptyState from "@/components/EmptyState";
@@ -19,10 +20,26 @@ function namaBulan(bulanStr) {
 const NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
 const selectClass =
-  "h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-title-sm cursor-pointer hover:bg-surface-canvas focus:outline-none";
+  "h-10 px-3 rounded-lg border border-border-subtle bg-surface-card text-title-sm font-semibold cursor-pointer hover:bg-surface-canvas focus:outline-none";
 
 export default function LaporanBulananPage() {
-  const [bulan, setBulan] = useState(bulanIni());
+  return (
+    <Suspense fallback={null}>
+      <LaporanBulanan />
+    </Suspense>
+  );
+}
+
+function LaporanBulanan() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Bulan disimpan di URL (?bulan=2026-09) supaya tetap terpilih saat kembali dari halaman detail
+  const param = searchParams.get("bulan");
+  const bulan = /^\d{4}-(0[1-9]|1[0-2])$/.test(param || "") ? param : bulanIni();
+  const setBulan = (b) => router.replace(`${pathname}?bulan=${b}`, { scroll: false });
+
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
